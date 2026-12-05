@@ -265,8 +265,12 @@
     $$('[data-i18n-ph]').forEach((el) => { el.placeholder = t(el.dataset.i18nPh); });
     $$('[data-i18n-title]').forEach((el) => { el.title = t(el.dataset.i18nTitle); });
 
-    // Título héroe con resaltado
-    $('#heroTitle').innerHTML = t('heroTitle').replace('%s', `<span>${t('heroHighlight')}</span>`);
+    const hero = $('#heroTitle');
+    if (window.HOME_SEO && window.HOME_SEO.h1) {
+      hero.textContent = window.HOME_SEO.h1;
+    } else {
+      hero.innerHTML = t('heroTitle').replace('%s', `<span>${t('heroHighlight')}</span>`);
+    }
 
     // Reconstruir selects con etiquetas traducidas
     buildManualTypeSelect();
@@ -584,14 +588,21 @@
   }
 
   /* --------------------------------------------------------- FAQ + guía --*/
+  function homeFaqItems() {
+    return (window.HOME_SEO && window.HOME_SEO.faq && window.HOME_SEO.faq.length)
+      ? window.HOME_SEO.faq
+      : dict().faq;
+  }
+
   function renderFAQ() {
     const d = dict();
+    const faq = homeFaqItems();
     const sg = $('#styleGuideTable');
     sg.innerHTML = `<table><thead><tr><th>${esc(d.styleGuideCols.style)}</th><th>${esc(d.styleGuideCols.field)}</th></tr></thead><tbody>` +
       d.styleGuide.map((r) => `<tr><td><b>${esc(r.s)}</b></td><td>${esc(r.f)}</td></tr>`).join('') + '</tbody></table>';
-    $('#faqList').innerHTML = d.faq.map((it) =>
+    $('#faqList').innerHTML = faq.map((it) =>
       `<details class="faq__item"><summary>${esc(it.q)}</summary><div class="faq__a">${it.a}</div></details>`).join('');
-    injectFaqJsonLd(d.faq);
+    injectFaqJsonLd(faq);
   }
 
   // Datos estructurados FAQPage (rich results) en el idioma activo.
@@ -606,8 +617,13 @@
         acceptedAnswer: { '@type': 'Answer', text: stripTags(it.a) },
       })),
     };
-    let el = document.getElementById('faqLd');
-    if (!el) { el = document.createElement('script'); el.type = 'application/ld+json'; el.id = 'faqLd'; document.head.appendChild(el); }
+    let el = document.getElementById('faqPageLd') || document.getElementById('faqLd');
+    if (!el) {
+      el = document.createElement('script');
+      el.type = 'application/ld+json';
+      el.id = 'faqPageLd';
+      document.head.appendChild(el);
+    }
     el.textContent = JSON.stringify(data);
   }
 

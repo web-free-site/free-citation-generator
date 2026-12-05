@@ -23,4 +23,5 @@ copyRecursive(path.resolve('public'), root);
 await import('./prerender-pages.mjs');
 await import('./generate-sitemap.mjs');
 await import('./inject-more-tools.mjs');
+await import('./inject-home-seo.mjs');
 console.log('Build complete → dist/');

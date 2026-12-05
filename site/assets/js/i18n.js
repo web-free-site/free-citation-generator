@@ -121,28 +121,24 @@
       faqHead: 'Frequently asked questions',
       faq: [
         {
-          q: 'Is it free?',
-          a: 'Yes, completely free. The site is supported by unobtrusive advertising.',
+          q: 'Is the citation generator free?',
+          a: 'Yes. The tool is free to use with no sign-up or account. Formatting runs in your browser; the site is supported by advertising.',
         },
         {
-          q: 'Do you store my data?',
-          a: 'No. Your library lives only in browser local storage. We have no accounts and no server copies of your bibliographies.',
+          q: 'Which citation styles are supported?',
+          a: 'APA 7 (default), MLA 9, Chicago 17 author-date, IEEE, Vancouver, and ABNT. Pick a style from the menu at the top before you copy or export.',
         },
         {
-          q: 'Can I trust the citations?',
-          a: 'The engine follows each style closely, but source metadata can be imperfect. Always review the final result.',
+          q: 'What can I paste into the search box?',
+          a: 'A DOI, ISBN, web URL, PubMed ID (PMID), or the title of a work. The tool detects the type automatically and looks up metadata from public bibliographic APIs.',
         },
         {
-          q: 'What if it cannot find my source?',
-          a: 'Open <b>fill in the details manually</b> and enter the fields yourself.',
+          q: 'Do you store my references on a server?',
+          a: 'No. Citations you save go into your browser’s local storage only. Lookup requests send identifiers to public APIs (for example Crossref or OpenAlex), not a private CiteFast server.',
         },
         {
-          q: 'Can I use Word, Zotero or LaTeX?',
-          a: 'Copy with formatting for Word or Docs. Export <b>BibTeX</b> for LaTeX and <b>RIS</b> for Zotero or Mendeley.',
-        },
-        {
-          q: 'Does it work offline?',
-          a: 'Saved library and manual formatting work offline. Lookup needs the internet.',
+          q: 'Can I export BibTeX, RIS, or use this with Zotero and LaTeX?',
+          a: 'Yes. After a citation is generated, use the BibTeX or RIS buttons on the preview. You can also export your whole library as BibTeX, RIS, CSL-JSON, plain text, or formatted HTML from the library panel.',
         },
       ],
       styleGuideHead: 'Which citation style should I use?',

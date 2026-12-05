@@ -317,6 +317,46 @@ select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0
 .ref:hover .ref__actions { opacity: 1; }
 @media (hover: none) { .ref__actions { opacity: 1; } }
 
+/* ─────────────────────────── Homepage SEO guide ─────────────────────── */
+.seo-guide {
+  margin-top: 48px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+  max-width: 72ch;
+}
+.seo-guide__title {
+  font-size: 22px;
+  letter-spacing: -.02em;
+  margin: 0 0 14px;
+}
+.seo-guide__h3 {
+  font-size: 17px;
+  letter-spacing: -.01em;
+  margin: 28px 0 10px;
+  color: var(--text);
+}
+.seo-guide p {
+  color: var(--text-soft);
+  font-size: 15.5px;
+  line-height: 1.65;
+  margin: 0 0 14px;
+}
+.seo-guide code {
+  font-size: 0.92em;
+  background: var(--surface-2);
+  padding: 2px 6px;
+  border-radius: 4px;
+}
+.seo-guide__list {
+  margin: 0 0 16px;
+  padding-left: 1.35rem;
+  color: var(--text-soft);
+  font-size: 15.5px;
+  line-height: 1.65;
+}
+.seo-guide__list li { margin-bottom: 8px; }
+.seo-guide__list strong, .seo-guide p strong { color: var(--text); }
+
 /* ────────────────────────────── FAQ + guía ─────────────────────────── */
 .faq { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--border); }
 .faq__head { font-size: 22px; letter-spacing: -.02em; margin: 40px 0 10px; }
