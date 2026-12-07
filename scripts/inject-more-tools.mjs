@@ -30,6 +30,8 @@ const BLOCK = `
       <li><a href="/apa-citation-generator/">APA citation generator</a></li>
       <li><a href="/mla-citation-generator/">MLA citation generator</a></li>
       <li><a href="/chicago-citation-generator/">Chicago citation generator</a></li>
+      <li><a href="/how-to-cite-a-website-apa-7/">How to cite a website in APA 7</a></li>
+      <li><a href="/how-to-cite-a-youtube-video-mla-9/">How to cite a YouTube video in MLA 9</a></li>
     </ul></div>
     <div class="wf-mt-cat"><h3>Documents &amp; writing</h3><ul>
       <li><a href="https://free-word-counter.web-free.site/?ref=${REF}">Free Word Counter</a></li>

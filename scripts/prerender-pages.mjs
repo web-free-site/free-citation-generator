@@ -1,5 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
+import { GUIDE_PAGES } from './guide-pages-content.mjs';
 
 const HOST = 'https://free-citation-generator.web-free.site';
 const dist = path.resolve('dist');
@@ -89,6 +90,7 @@ const PAGES = [
 <p>For hub-wide inquiries, visit <a href="https://web-free.site/?ref=citation-generator">web-free.site</a>.</p>
 <p>Upstream open-source project: <a href="https://github.com/gabotonatiu/citefast" target="_blank" rel="noopener">gabotonatiu/citefast</a>.</p>`,
   },
+  ...GUIDE_PAGES,
 ];
 
 function faqJsonLd(items) {
@@ -104,9 +106,47 @@ function faqJsonLd(items) {
   })}</script>`;
 }
 
+function articleHowToJsonLd(page, url) {
+  const blocks = [];
+  if (page.howToSteps?.length) {
+    blocks.push(
+      `<script type="application/ld+json">${JSON.stringify({
+        '@context': 'https://schema.org',
+        '@type': 'HowTo',
+        name: page.howToName || page.h1,
+        description: page.description,
+        step: page.howToSteps.map((s, i) => ({
+          '@type': 'HowToStep',
+          position: i + 1,
+          name: s.name,
+          text: s.text,
+        })),
+      })}</script>`,
+    );
+  }
+  blocks.push(
+    `<script type="application/ld+json">${JSON.stringify({
+      '@context': 'https://schema.org',
+      '@type': 'Article',
+      headline: page.h1,
+      description: page.description,
+      inLanguage: 'en-US',
+      mainEntityOfPage: { '@type': 'WebPage', '@id': url },
+      publisher: {
+        '@type': 'Organization',
+        name: 'Free Citation Generator',
+        url: HOST + '/',
+      },
+    })}</script>`,
+  );
+  return blocks.join('\n  ');
+}
+
 function shell(page) {
   const url = HOST + '/' + page.slug + '/';
-  const faq = faqJsonLd(page.faq);
+  const isGuide = Boolean(page.howToSteps?.length);
+  const structured = faqJsonLd(page.faq) + (isGuide ? '\n  ' + articleHowToJsonLd(page, url) : '');
+  const ogType = isGuide ? 'article' : 'website';
   return `<!doctype html>
 <html lang="en">
 <head>
@@ -115,7 +155,7 @@ function shell(page) {
   <title>${page.title}</title>
   <meta name="description" content="${page.description.replace(/"/g, '&quot;')}">
   <link rel="canonical" href="${url}">
-  <meta property="og:type" content="website">
+  <meta property="og:type" content="${ogType}">
   <meta property="og:site_name" content="Free Citation Generator">
   <meta property="og:title" content="${page.title}">
   <meta property="og:description" content="${page.description.replace(/"/g, '&quot;')}">
@@ -131,8 +171,12 @@ function shell(page) {
     .legal-page .updated { color: var(--text-mute); font-size: 13px; }
     .site-nav { display: flex; flex-wrap: wrap; gap: 12px; margin: 0 0 1.5rem; font-size: 14px; }
     .site-nav a { color: var(--accent); }
+    .legal-page h2 { font-size: 1.25rem; margin: 1.75rem 0 .5rem; }
+    .legal-page h3 { font-size: 1.05rem; margin: 1.25rem 0 .35rem; }
+    .cite-example { background: var(--surface, rgba(0,0,0,.04)); padding: .75rem 1rem; border-radius: 8px; margin: .75rem 0; font-size: 15px; }
+    .cite-block { white-space: pre-wrap; display: block; }
   </style>
-  ${faq}
+  ${structured}
   <script src="https://ref.web-free.site/r.js" defer></script>
 </head>
 <body>
@@ -150,6 +194,8 @@ function shell(page) {
       <a href="/apa-citation-generator/">APA</a>
       <a href="/mla-citation-generator/">MLA</a>
       <a href="/chicago-citation-generator/">Chicago</a>
+      <a href="/how-to-cite-a-website-apa-7/">Cite a website (APA)</a>
+      <a href="/how-to-cite-a-youtube-video-mla-9/">Cite YouTube (MLA)</a>
       <a href="/about/">About</a>
       <a href="/privacy/">Privacy</a>
     </nav>
@@ -162,7 +208,7 @@ function shell(page) {
       <a href="https://web-free.site/?ref=citation-generator">More free tools</a></p>
     </div>
   </footer>
-  <script src="/assets/js/wf-ads.js" defer></script>
+  <script src="/wf-ads.js" defer></script>
 </body>
 </html>`;
 }

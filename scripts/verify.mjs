@@ -22,6 +22,8 @@ const pages = [
   'apa-citation-generator',
   'mla-citation-generator',
   'chicago-citation-generator',
+  'how-to-cite-a-website-apa-7',
+  'how-to-cite-a-youtube-video-mla-9',
   'privacy',
   'terms',
   'about',

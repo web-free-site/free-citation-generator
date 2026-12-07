@@ -57,6 +57,10 @@
   <style>
     .site-nav { display:flex; flex-wrap:wrap; gap:10px; margin:0 0 1rem; font-size:14px; }
     .site-nav a { color: var(--accent); }
+  .home-guides { margin:0 0 1.25rem; padding:.85rem 1rem; border:1px solid var(--border, rgba(0,0,0,.08)); border-radius:10px; background:var(--surface, rgba(0,0,0,.03)); }
+  .home-guides__title { margin:0 0 .5rem; font-size:15px; font-weight:600; }
+  .home-guides ul { margin:0; padding:0 0 0 1.1rem; font-size:14px; color:var(--text-soft); line-height:1.55; }
+  .home-guides a { color:var(--accent); }
     #langSelect { display: none; }
     label:has(#langSelect) { display: none !important; }
   </style>
@@ -91,6 +95,13 @@
       <a href="/about/">About</a>
       <a href="/privacy/">Privacy</a>
     </nav>
+    <section class="home-guides" aria-labelledby="homeGuidesTitle">
+      <h2 class="home-guides__title" id="homeGuidesTitle">Guides</h2>
+      <ul>
+        <li><a href="/how-to-cite-a-website-apa-7/">How to cite a website in APA 7th edition (with examples)</a></li>
+        <li><a href="/how-to-cite-a-youtube-video-mla-9/">How to cite a YouTube video in MLA 9</a></li>
+      </ul>
+    </section>
     <section class="hero">
       <h1 class="hero__title" id="heroTitle">Free Citation Generator — APA, MLA, Chicago &amp; More from a DOI, ISBN or URL</h1>
       <p class="hero__sub" id="heroSub" data-i18n="heroSub"></p>
